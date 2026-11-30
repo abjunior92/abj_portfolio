@@ -1,9 +1,11 @@
+import reactRenderer from "@astrojs/react/server.js";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { expect, test } from "vitest";
 import Index from "../src/pages/index.astro";
 
 async function renderIndex() {
   const container = await AstroContainer.create();
+  container.addServerRenderer({ renderer: reactRenderer });
   return container.renderToString(Index);
 }
 
@@ -51,7 +53,7 @@ test("raggruppa le competenze in sezioni", async () => {
   expect(html).toContain("Jira");
   expect(html).toContain("Sprints");
 
-  expect(html).toContain("AI and agents");
+  expect(html).toContain("AI, agents and skills");
   expect(html).toContain("agents");
 });
 
@@ -81,8 +83,10 @@ test("mostra il percorso e i contatti", async () => {
   expect(html).toContain(
     'href="https://www.linkedin.com/in/andrea-junior-berselli-263678b6/"',
   );
-  expect(html).toContain("https://api.whatsapp.com/send?phone=+393334805262");
-  expect(html).toContain('href="http://telegram.me/bersax"');
+  expect(html).not.toContain("api.whatsapp.com");
+  expect(html).not.toContain("telegram.me");
+  expect(html).not.toContain(">WhatsApp<");
+  expect(html).not.toContain(">Telegram<");
   expect(html).toContain('href="https://www.facebook.com/BersaX8"');
   expect(html).toContain('href="https://www.instagram.com/bers_abj/?hl=it"');
   expect(html).toContain("Baskin Player");
@@ -128,5 +132,11 @@ test("pubblica i metadati SEO del sito", async () => {
   expect(html).toContain("Abj - Portfolio");
   expect(html).toContain("My Personal Portfolio");
   expect(html).toContain("https://abjportfolio.netlify.app");
-  expect(html).toContain("uKWb6x3jOGOyfwL9_P4sHu6sUXsMW5vpX6KmNEOWWSs");
+  expect(html).not.toContain("fonts.googleapis.com");
+  expect(html).not.toContain("fonts.gstatic.com");
+  expect(html).not.toContain("googletagmanager.com");
+  expect(html).not.toContain("google-analytics.com");
+  expect(html).toContain('src="/posts/a11y.png"');
+  expect(html).toContain('src="/posts/astro-blog.webp"');
+  expect(html).toContain("uORm8cpVGraaK_EGl3FkqJhrZ5Y3gJvro90uRgIoQz0");
 });

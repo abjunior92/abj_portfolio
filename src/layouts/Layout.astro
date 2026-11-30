@@ -12,7 +12,6 @@ const { title, description } = Astro.props;
 const site = "https://abjportfolio.netlify.app";
 const canonical = new URL(Astro.url.pathname, site).href;
 const image = new URL("/presentation.png", site).href;
-const analyticsId = process.env.GOOGLE_ANALYTICS_ID;
 ---
 
 <html lang="en">
@@ -49,26 +48,6 @@ const analyticsId = process.env.GOOGLE_ANALYTICS_ID;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     <meta name="google-site-verification" content="uORm8cpVGraaK_EGl3FkqJhrZ5Y3gJvro90uRgIoQz0" />
-    {
-      analyticsId && (
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}
-        />
-      )
-    }
-    {
-      analyticsId && (
-        <script is:inline define:vars={{ analyticsId }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag() {
-            dataLayer.push(arguments);
-          }
-          gtag("js", new Date());
-          gtag("config", analyticsId);
-        </script>
-      )
-    }
   </head>
   <body>
     <!--
