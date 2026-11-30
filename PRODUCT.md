@@ -36,7 +36,7 @@ Il visitatore arriva da un link (curriculum, GitHub, messaggio) e resta su una p
 - Nessun titolo di videogioco o manga. Nessun personaggio inventato come prova di gusto.
 - `#balùswag` era nella pagina precedente e non è stato confermato: non mostrarlo.
 - L'icona di Rick Sanchez esiste in `public/rick_sanchez_avatar.png` e non è un segno di marca confermato per questa grafica.
-- Analytics: nessuna variabile `GOOGLE_ANALYTICS_ID` su Netlify. Lo script parte solo se la variabile c'è.
+- Analytics: nessuno script di misurazione. Non caricare Google Analytics o altri tracker senza un consenso prima della richiesta.
 
 ## Brand Commitments
 

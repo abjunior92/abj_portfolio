@@ -87,7 +87,7 @@ export const profile = {
       author: "Andrea Junior Berselli",
       description:
         "Accessibility in web projects is not about others — it's about everyone",
-      image: "https://www.coders51.com/posts/a11y/hero.png",
+      image: "/posts/a11y.png",
       url: "https://www.coders51.com/blog/a11y/",
     },
     {
@@ -96,7 +96,7 @@ export const profile = {
       author: "Andrea Junior Berselli",
       description:
         "Our company needed a blog, what better opportunity to experiment with Astro? Let's see how it was made and why we chose this SSG",
-      image: "https://www.coders51.com/posts/astro-blog/hero.webp",
+      image: "/posts/astro-blog.webp",
       url: "https://www.coders51.com/blog/astro-blog/",
     },
   ],
@@ -115,7 +115,7 @@ export const profile = {
     },
     {
       title: "Telegram",
-      href: "http://telegram.me/bersax",
+      href: "https://telegram.me/bersax",
     },
     {
       title: "Facebook",

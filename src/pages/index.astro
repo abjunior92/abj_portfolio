@@ -84,6 +84,11 @@ const contactIcons = {
   Instagram: IconBrandInstagram
 } as const;
 
+const hiddenContactTitles = new Set<string>(["WhatsApp", "Telegram"]);
+const visibleContacts = profile.contacts.filter(
+  (contact) => !hiddenContactTitles.has(contact.title)
+);
+
 ---
 
 <Layout title="Abj - Portfolio" description="My Personal Portfolio">
@@ -313,7 +318,7 @@ const contactIcons = {
         <h2 id="contact" tabindex="-1">Contact</h2>
         <ul class="contacts">
           {
-            profile.contacts.map((contact) => {
+            visibleContacts.map((contact) => {
               const Icon = contactIcons[contact.title];
               return (
                 <li>
@@ -332,6 +337,7 @@ const contactIcons = {
     <footer>
       <p>Copyright © {year}. All rights reserved.</p>
       <p>Developed by {profile.name}</p>
+      <p class="privacy sr-only">No cookies and no analytics. The theme choice stays in this browser. The host keeps technical connection logs.</p>
     </footer>
   </article>
 </Layout>

@@ -1051,6 +1051,13 @@ html[data-theme="dark"] .theme-switch span.to-light {
   font-size: 0.95rem;
 }
 
+.sheet footer .privacy {
+  margin-top: 0.45rem;
+  color: var(--quiet);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
 @media (max-width: 720px) {
   html {
     --arc-bl-size: 48vmax;
